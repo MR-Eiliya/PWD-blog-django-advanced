@@ -388,7 +388,8 @@
             <div class="recent-post">
 
                 {% if post.image %}
-                <img src="{{ post.image.url }}" alt="{{ post.title }}" class="recent-post-image">
+                <a href="{% url 'blog:post-detail' pk=post.id %}"><img src="{{ post.image.url }}"
+                    alt="{{ post.title }}" class="recent-post-image"></a>
                 {% else %}
                 <div class="recent-post-placeholder">
                     <span>✦</span>
@@ -396,7 +397,9 @@
                 {% endif %}
 
                 <div class="recent-post-info">
-                    <h4>{{ post.title }}</h4>
+                    <a href="{% url 'blog:post-detail' pk=post.id %}">
+                        <h4>{{ post.title }}</h4>
+                    </a>
 
                     <span>
                         {{ post.published_date|default:post.created_date|date:"M d, Y" }}

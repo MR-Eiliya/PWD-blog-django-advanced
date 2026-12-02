@@ -1,4 +1,4 @@
-version: "3.12"
+
 services:
   backend:
     build: .
@@ -9,11 +9,22 @@ services:
     working_dir: /app
     ports:
       - "8020:8020"
-    environment:
-      - SECRET_KEY=test
-      - DEBUG=True
-
+    env_file:
+      - ./core/.env
   
+  nginx:
+    image: nginx:alpine
+    container_name: nginx_blog
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./core/staticfiles:/app/staticfiles:ro
+      - ./core/media:/app/media:ro
+    depends_on:
+      - backend
+    restart: unless-stopped
+
   smtp:
     image: rnwood/smtp4dev
     container_name: smtp4dev2_blog
@@ -21,8 +32,6 @@ services:
       - "6025:25"
       - "5001:80"
     restart: unless-stopped
-
-
 
   locust:
     build: .

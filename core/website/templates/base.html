@@ -101,7 +101,7 @@
                     <div class="col-lg-3">
                         <h2 class="footer-heading mb-3">Recent Posts</h2>
                         <div class="row">
-                            {% for post in posts %}
+                            {% for post in recent_sidebar %}
                             <div class="col-4 gal_col">
                                 <a href="{% url 'blog:post-detail' pk=post.id %}"><img src="{{post.image.url}}"
                                         alt="Image" class="img-fluid"
@@ -139,10 +139,8 @@
                     <div class="col-md-12">
                         <div class="border-top pt-5">
                             <p>
-                                <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
                                 Designed by <a href="#" target="_blank" style="color: #D4AF37 !important;">Shahin
                                     Development Team</a>
-                                <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
                             </p>
                         </div>
                     </div>
