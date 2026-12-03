@@ -37,3 +37,4 @@ locust
 
 # Production Server
 gunicorn
+locust

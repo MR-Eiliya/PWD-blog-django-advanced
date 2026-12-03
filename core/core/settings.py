@@ -57,6 +57,7 @@ INSTALLED_APPS = [
     "django_filters",
     "drf_yasg",
     "mail_templated",
+    "corsheaders",
     
     
 ]
@@ -65,12 +66,21 @@ MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
+    "corsheaders.middleware.CorsMiddleware",
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
+
+# CorsHeader settings
+CORS_ALLOWED_ORIGINS = [
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+]
+
+
 
 ROOT_URLCONF = 'core.urls'
 
@@ -229,7 +239,6 @@ EMAIL_USE_SSL = False
 DEFAULT_FROM_EMAIL = "admin@admin.com"
 
 
-
 # Security Settings
 SECURE_CONTENT_TYPE_NOSNIFF = True
 SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
@@ -239,21 +248,27 @@ SESSION_COOKIE_HTTPONLY = True
 CSRF_COOKIE_HTTPONLY = True
 
 
-
 # Celery settings
 CELERY_BROKER_URL = config(
     "CELERY_BROKER_URL",
     default="redis://redis:6379/0",
 )
-
 CELERY_RESULT_BACKEND = config(
     "CELERY_RESULT_BACKEND",
     default="redis://redis:6379/0",
 )
-
 CELERY_ACCEPT_CONTENT = ["json"]
 CELERY_TASK_SERIALIZER = "json"
 CELERY_RESULT_SERIALIZER = "json"
 CELERY_TIMEZONE = TIME_ZONE
 
 
+# Cache settings
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.redis.RedisCache",
+        "LOCATION": "redis://redis:6379/1",
+        "KEY_PREFIX": "blog",
+        "TIMEOUT": 300,
+    }
+}

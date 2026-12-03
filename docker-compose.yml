@@ -43,3 +43,23 @@ services:
       - "8089:8089"
     depends_on:
       - backend
+
+  redis:
+    image: redis:7-alpine
+    container_name: redis_blog
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+
+  celery:
+    build: .
+    container_name: celery_worker
+    command: celery -A core worker --loglevel=info
+    volumes:
+      - ./core:/app
+    working_dir: /app
+    env_file:
+      - ./core/.env
+    depends_on:
+      - redis
+    restart: unless-stopped
