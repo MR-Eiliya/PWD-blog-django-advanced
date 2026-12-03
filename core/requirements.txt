@@ -34,3 +34,7 @@ flake8
 celery==5.6.0
 redis==7.1.0
 locust
+
+# Production Server
+gunicorn
+locust

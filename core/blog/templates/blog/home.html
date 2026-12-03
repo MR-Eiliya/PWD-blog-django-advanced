@@ -49,14 +49,26 @@
                         <span class="meta d-inline-block mb-3">{{post.published_date|date:"d M Y"}}<span
                                 class="mx-2">by</span> <a href="#">{{post.author.user.username}}</a></span>
                         <p>{{post.content|truncatewords:15}}</p>
-                        <span class="mx-2" style="color: #b3b3b3 !important;">category :</span> <a
-                            href="{% url 'blog:category-posts' post.category.slug %}">{{post.category.name}}</a></span>
+                        <span class="mx-2" style="color: #b3b3b3 !important;">category :</span>
+                        {% if post.category %}
+                        {% if post.category.slug %}
+                        <a href="{% url 'blog:category-posts' post.category.slug %}">
+                            {{ post.category.name }}
+                        </a>
+                        {% else %}
+                        <span>{{ post.category.name }}</span>
+                        {% endif %}
+                        {% else %}
+                        <span>Uncategorized</span>
+                        {% endif %}
 
                         <hr>
 
-                        <div class="d-flex justify-content-between align-items-center" style="padding: 0px; border: none !important;">
+                        <div class="d-flex justify-content-between align-items-center"
+                            style="padding: 0px; border: none !important;">
 
-                            <a href="{% url 'blog:post-detail' post.pk %}" class="text-primary" style="color: #773ee1 !important;">
+                            <a href="{% url 'blog:post-detail' post.pk %}" class="text-primary"
+                                style="color: #773ee1 !important;">
                                 Read More →
                             </a>
 
