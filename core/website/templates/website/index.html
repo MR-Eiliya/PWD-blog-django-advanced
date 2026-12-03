@@ -189,7 +189,8 @@
     {% with news_list=technology_news|slice:":6" %}
 
     <!-- Desktop: Three cards per slide -->
-    <div id="technologyNewsDesktop" class="carousel slide technology-news-carousel technology-news-desktop" data-ride="carousel">
+    <div id="technologyNewsDesktop" class="carousel slide technology-news-carousel technology-news-desktop"
+        data-ride="carousel">
 
         <div class="carousel-inner">
 
@@ -259,7 +260,8 @@
 
 
     <!-- Mobile: One card per slide -->
-    <div id="technologyNewsMobile" class="carousel slide technology-news-carousel technology-news-mobile" data-ride="carousel">
+    <div id="technologyNewsMobile" class="carousel slide technology-news-carousel technology-news-mobile"
+        data-ride="carousel">
 
         <div class="carousel-inner">
 
@@ -324,12 +326,12 @@
         /* Technology News Carousel */
 
         .technology-news-carousel {
-        max-width: 1200px;
-        width: 100%;
-        margin: -5rem auto 0;
-        padding: 0 10px;
-        box-sizing: border-box;
-        margin-top: 0rem;
+            max-width: 1200px;
+            width: 100%;
+            margin: -5rem auto 0;
+            padding: 0 10px;
+            box-sizing: border-box;
+            margin-top: 0rem;
         }
 
         .technology-news-carousel .carousel-inner {
@@ -515,11 +517,11 @@
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-md-7 text-center">
-                <h2 class="font-weight-bold text-white" style="color: #000 !important;">Join and Trip With Us</h2>
-                <p class="text-white" style="color: #000 !important; font-weight: 550 !important;">Lorem ipsum dolor sit
-                    amet, consectetur adipisicing elit. Delectus ut,
-                    doloremque quo molestiae nesciunt officiis veniam, beatae dignissimos!</p>
-                <p class="mb-0"><a href="#" class="btn btn-primary text-white py-3 px-4">Get In Touch</a></p>
+                <h2 class="font-weight-bold text-white" style="color: #000 !important;">Join and Grow With Us</h2>
+                <p class="text-white" style="color: #000 !important; font-weight: 550 !important;">Become part of our
+                    growing community, explore the world of web development, share your knowledge, and discover new
+                    opportunities to learn and grow together.</p>
+                <p class="mb-0"><a href="{% url 'website:contact' %}" class="btn btn-primary text-white py-3 px-4">Get In Touch</a></p>
             </div>
         </div>
     </div>
